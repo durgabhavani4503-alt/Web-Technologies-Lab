@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Warehouse Quality Inspection System</title>
+
+    <script type="text/javascript">
+        function startInspection() 
+		{
+            var result = "";
+            var shipmentCount = 2;
+            var batchCount = 3;
+
+            /* Outer loop: Shipments */
+            shipmentLoop:
+            for (var shipment = 1; shipment <= shipmentCount; shipment++) 
+			{
+
+                result += "<h3>Shipment " + shipment + "</h3>";
+
+                /* Inner loop: Batches */
+                batchLoop:
+                for (var batch = 1; batch <= batchCount; batch++) 
+				{
+
+                    result += "<p>Inspecting Batch " + batch + "</p>";
+
+                    /* Simulated inspection values */
+                    var weightOK = Math.random() > 0.2;
+                    var packagingOK = Math.random() > 0.2;
+                    var barcodeOK = Math.random() > 0.2;
+
+                    /* Logical Operators */
+                    if (weightOK && packagingOK && barcodeOK) 
+					{
+                        result += "<p style='color:green;'>Item Accepted</p>";
+                    }
+                    else if (!weightOK || !barcodeOK) 
+					{
+                        result += "<p style='color:red;'>Critical Defect Found → Stop Batch</p>";
+                        break batchLoop;   // Labeled break
+                    }
+                    else 
+					{
+                        result += "<p style='color:orange;'>Minor Defect → Skip Item</p>";
+                        continue batchLoop; // Labeled continue
+                    }
+                }
+            }
+
+            document.getElementById("output").innerHTML = result;
+        }
+    </script>
+</head>
+
+<body>
+
+    <h1 align="center">Warehouse Quality Inspection System</h1>
+    <hr>
+
+    <p align="center">
+        Click the button below to start quality inspection.
+    </p>
+
+    <p align="center">
+        <button onclick="startInspection()">Start Inspection</button>
+    </p>
+
+    <hr>
+
+    <div id="output"></div>
+
+</body>
+</html>

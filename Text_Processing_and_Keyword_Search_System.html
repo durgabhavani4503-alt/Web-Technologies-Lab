@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+            <title>Text Processing Tool</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(to right, LIGHTPINK,rgb(204, 51, 204));
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+    }
+
+    .container {
+        width: 420px;
+        background: #fff;
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    h2 {
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    .form-group {
+        margin-bottom: 15px;
+    }
+
+    label {
+        display: block;
+        margin-bottom: 5px;
+        font-weight: bold;
+    }
+
+    input, textarea {
+        width: 100%;
+        padding: 10px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+        box-sizing: border-box; /* FIXES EDGE ISSUE */
+    }
+
+    textarea {
+        resize: none;
+        height: 80px;
+    }
+
+    button {
+        width: 100%;
+        padding: 12px;
+        background: #4CAF50;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        font-size: 16px;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background: #45a049;
+    }
+
+    .output {
+        margin-top: 20px;
+        padding: 15px;
+        background: #f4f6ff;
+        border-radius: 8px;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Text Processing Tool</h2>
+
+    <div class="form-group">
+        <label>Username</label>
+        <input type="text" id="username">
+    </div>
+
+    <div class="form-group">
+        <label>Message</label>
+        <textarea id="message"></textarea>
+    </div>
+
+    <div class="form-group">
+        <label>Keyword</label>
+        <input type="text" id="keyword">
+    </div>
+
+    <button onclick="processText()">Process</button>
+
+    <div class="output" id="result"></div>
+</div>
+<script>
+function processText() {
+    let username = document.getElementById("username").value;
+    let message = document.getElementById("message").value;
+    let keyword = document.getElementById("keyword").value;
+
+    let upper = username.toUpperCase();
+    let lower = username.toLowerCase();
+    let firstChar = username.charAt(0);
+    let length1 = username.length;
+
+    let position = message.indexOf(keyword);
+    let found = message.includes(keyword);
+
+    let output = `
+        <h3>Username Analysis</h3>
+        Uppercase: ${upper}<br>
+        Lowercase: ${lower}<br>
+        First Character: ${firstChar}<br>
+        Length: ${length1}<br>
+
+        <h3>Message Analysis</h3>
+        Keyword Found: ${found}<br>
+        Position: ${position >= 0 ? position : "Not Found"}
+    `;
+
+    document.getElementById("result").innerHTML = output;
+}
+</script>
+</body>
+</html>

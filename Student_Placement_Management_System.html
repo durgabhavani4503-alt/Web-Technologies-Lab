@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Placement System</title>
+    <style>
+    body 
+    {
+        background: linear-gradient(to right, #eef2f3, #dfe9f3);
+        padding: 20px;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    /* Buttons */
+    button {
+        border: none;
+        margin: 6px;
+        background: #4a90e2;
+        color: white;
+        padding: 10px 16px;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        background: #357abd;
+        transform: scale(1.05);
+    }
+
+    /* Output Box */
+    #output {
+        margin-top: 20px;
+        padding: 15px;
+        background: white;
+        border-radius: 8px;
+    }
+
+    /* Table Styling */
+    table {
+        border-collapse: collapse;
+        margin-top: 20px;
+        width: 70%;
+        background: white;
+        border-radius: 8px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    th {
+        background: #4a90e2;
+        color: white;
+        padding: 10px;
+    }
+
+    td {
+        padding: 10px;
+        border-bottom: 1px solid #ddd;
+    }
+
+    tr:hover {
+        background-color: #f5f9ff;
+    }
+    </style>
+</head>
+<body>
+
+<h2>🎓 Student Placement System</h2>
+
+<button onclick="showAll()">Show All Students</button>
+<button onclick="addStudent()">Add Student</button>
+<button onclick="showEligible()">Eligible (CGPA > 8)</button>
+<button onclick="showPlaced()">Placed Students</button>
+<button onclick="showNames()">Get Names</button>
+
+<div id="output"></div>
+
+<script>
+
+// Array Initialization
+let students = [
+    { name: "Ravi", cgpa: 8.5, placed: false },
+    { name: "Sita", cgpa: 9.1, placed: true }
+];
+
+// Function to create table
+function createTable(data) {
+    let table = "<table>";
+    table += "<tr><th>Name</th><th>CGPA</th><th>Placed</th></tr>";
+
+    for (let i = 0; i < data.length; i++) {
+        table += "<tr>";
+        table += "<td>" + data[i].name + "</td>";
+        table += "<td>" + data[i].cgpa + "</td>";
+        table += "<td>" + data[i].placed + "</td>";
+        table += "</tr>";
+    }
+
+    table += "</table>";
+    document.getElementById("output").innerHTML = table;
+}
+
+// 1. Show all students
+function showAll() {
+    createTable(students);
+}
+
+// 2. Add student
+function addStudent() {
+    let newStudent = { name: "Arjun", cgpa: 7.8, placed: false };
+    students.push(newStudent);
+
+    alert("Student Added");
+    showAll();
+}
+
+// 3. Show eligible students
+function showEligible() {
+    let eligible = [];
+
+    for (let i = 0; i < students.length; i++) {
+        if (students[i].cgpa > 8) {
+            eligible.push(students[i]);
+        }
+    }
+
+    createTable(eligible);
+}
+
+// 4. Show placed students
+function showPlaced() {
+    let placed = [];
+
+    for (let i = 0; i < students.length; i++) {
+        if (students[i].placed == true) {
+            placed.push(students[i]);
+        }
+    }
+
+    createTable(placed);
+}
+
+// 5. Show only names
+function showNames() {
+    let text = "<h3>Student Names:</h3>";
+
+    for (let i = 0; i < students.length; i++) {
+        text += students[i].name + "<br>";
+    }
+
+    document.getElementById("output").innerHTML = text;
+}
+
+</script>
+
+
+</body>
+</html>

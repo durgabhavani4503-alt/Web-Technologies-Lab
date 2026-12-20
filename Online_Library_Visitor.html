@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Visitor Activity Tracker</title>
+
+<style>
+    body {
+        font-family: Arial;
+        background: linear-gradient(to right, #89f7fe, #66a6ff);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+    }
+
+    .container {
+        width: 420px;
+        background: white;
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    h2 {
+        text-align: center;
+    }
+
+    .form-group {
+        margin-bottom: 15px;
+    }
+
+    label {
+        font-weight: bold;
+    }
+
+    input {
+        width: 100%;
+        padding: 10px;
+        margin-top: 5px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+        box-sizing: border-box;
+    }
+
+    button {
+        width: 100%;
+        padding: 12px;
+        background: #4CAF50;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        font-size: 16px;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background: #45a049;
+    }
+
+    .output {
+        margin-top: 20px;
+        padding: 15px;
+        background: #eef;
+        border-radius: 8px;
+    }
+</style>
+</head>
+
+<body onload="checkVisitor()">
+
+<div class="container">
+    <h2>Visitor Tracker</h2>
+
+    <div class="form-group">
+        <label>Enter Your Name</label>
+        <input type="text" id="username">
+    </div>
+
+    <button onclick="saveVisitor()">Submit</button>
+
+    <div class="output" id="result"></div>
+</div>
+
+<script>
+
+    // ARRAY (Static Activities)
+    let activities = [
+        "Visited Home Page",
+        "Checked Courses",
+        "Viewed Contact Page",
+        "Logged In",
+        "Logged Out"
+    ];
+
+    // FUNCTION: Set Cookie
+    function setCookie(name, value, days) {
+        let date = new Date();
+        date.setTime(date.getTime() + (days*24*60*60*1000));
+        let expires = "expires=" + date.toUTCString();
+        document.cookie = name + "=" + value + ";" + expires + ";path=/";
+    }
+
+    // FUNCTION: Get Cookie
+    function getCookie(name) {
+        let cname = name + "=";
+        let cookies = document.cookie.split(';');
+        for(let i = 0; i < cookies.length; i++) {
+            let c = cookies[i].trim();
+            if (c.indexOf(cname) == 0) {
+                return c.substring(cname.length, c.length);
+            }
+        }
+        return "";
+    }
+
+    // FUNCTION: Save Visitor
+    function saveVisitor() {
+        let name = document.getElementById("username").value;
+
+        if(name === "") {
+            alert("Please enter your name");  // window object
+            return;
+        }
+
+        setCookie("visitorName", name, 1);
+        displayData(name);
+    }
+
+    // FUNCTION: Check Existing Visitor
+    function checkVisitor() {
+        let user = getCookie("visitorName");
+
+        if(user != "") {
+            displayData(user);
+        }
+    }
+
+    // FUNCTION: Display Data
+    function displayData(name) {
+
+        // DATE OBJECT
+        let now = new Date();
+
+        let output = `
+            <h3>Welcome, ${name}</h3>
+            Current Date & Time: ${now}<br><br>
+
+            <h3>Activities</h3>
+            <ul>
+        `;
+
+        // LOOP (Display Array)
+        for(let i = 0; i < activities.length; i++) {
+            output += `<li>${activities[i]}</li>`;
+        }
+
+        output += "</ul>";
+
+        document.getElementById("result").innerHTML = output;
+    }
+
+</script>
+
+</body>
+</html>

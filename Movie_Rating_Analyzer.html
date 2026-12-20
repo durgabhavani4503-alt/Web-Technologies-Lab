@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Online Movie Rating Analyzer</title>
+
+    <script>
+        var ratings = [];  // Global array to store ratings
+
+        function addRating() 
+		{
+
+            var ratingInput = document.getElementById("rating").value;
+            var rating = parseInt(ratingInput);
+
+            if (isNaN(rating) || rating < 1 || rating > 5) 
+			{
+                alert("Please enter a valid rating between 1 and 5.");
+                return;
+            }
+
+            ratings.push(rating);  // Add rating to array
+            document.getElementById("rating").value = "";
+
+            document.getElementById("currentRatings").innerHTML =
+                "<b>Ratings Entered:</b> " + ratings.join(", ");
+			
+        }
+
+        function analyzeRatings() 
+		{
+
+            if (ratings.length === 0) 
+			{
+                alert("No ratings to analyze!");
+                return;
+            }
+
+            var total = 0;
+            var max = ratings[0];
+            var min = ratings[0];
+
+            for (var i = 0; i < ratings.length; i++) 
+			{
+                total += ratings[i];
+
+                if (ratings[i] > max) 
+				{
+                    max = ratings[i];
+                }
+
+                if (ratings[i] < min) 
+				{
+                    min = ratings[i];
+                }
+            }
+
+            var average = (total / ratings.length).toFixed(2);
+
+            document.getElementById("output").innerHTML =
+                "<h3 align='center'>Movie Rating Analysis</h3>" +
+                "<table border='1' cellpadding='8' cellspacing='0' align='center'>" +
+                "<tr><td>Total Ratings</td><td>" + ratings.length + "</td></tr>" +
+                "<tr><td>Average Rating</td><td>" + average + "</td></tr>" +
+                "<tr><td>Highest Rating</td><td>" + max + "</td></tr>" +
+                "<tr><td>Lowest Rating</td><td>" + min + "</td></tr>" +
+                "</table>";
+        }
+
+        function resetRatings() 
+		{
+            ratings = [];
+            document.getElementById("currentRatings").innerHTML = "";
+            document.getElementById("output").innerHTML = "";
+            alert("All ratings cleared.");
+        }
+    </script>
+</head>
+
+<body>
+
+    <h1 align="center">Online Movie Rating Analyzer</h1>
+    
+
+    <div align="center">
+        <label>Enter Rating (1–5): </label>
+        <input type="number" id="rating" min="1" max="5">
+        <button onclick="addRating()">Add Rating</button>
+        <button onclick="analyzeRatings()">Analyze Ratings</button>
+        <button onclick="resetRatings()">Reset</button>
+    </div>
+
+    <br>
+	<hr>
+    <div id="currentRatings" align="center"></div>
+
+    
+
+    <div id="output"></div>
+
+</body>
+</html>

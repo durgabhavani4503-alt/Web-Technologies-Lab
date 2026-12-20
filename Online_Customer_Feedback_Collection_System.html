@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Customer Feedback Collection</title>
+
+    <script>
+        function collectFeedback() 
+		{
+            var rating;
+            var total = 0;
+            var count = 0;
+
+            alert(
+                "Customer Feedback System\n\n" +
+                "Enter rating between 1 and 5\n" +
+                "Enter 0 to stop giving feedback"
+            );
+
+            /* do...while repetition statement */
+            do {
+                rating = prompt("Enter your rating (1 to 5) or 0 to stop:");
+
+                rating = parseInt(rating);
+
+                /* break statement */
+                if (rating === 0) 
+				{
+                    break;
+                }
+
+                /* continue statement */
+                if (rating < 1 || rating > 5) 
+				{
+                    alert("Invalid rating! Please enter a value between 1 and 5.");
+                    continue;
+                }
+
+                /* Valid rating */
+                total += rating;
+                count++;
+
+            } while (true);
+
+            /* Display result */
+            if (count > 0) 
+			{
+                var average = total / count;
+                document.getElementById("output").innerHTML =
+                    "<h3 align='center'>Feedback Summary</h3>" +
+                    "<p align='center'>Total Valid Feedbacks: " + count + "</p>" +
+                    "<p align='center'>Average Rating: " + average.toFixed(2) + "</p>";
+            } 
+			else 
+			{
+                document.getElementById("output").innerHTML =
+                    "<h3 align='center'>No valid feedback received.</h3>";
+            }
+
+            alert("Thank you for your feedback!");
+        }
+    </script>
+</head>
+
+<body>
+
+    <h1 align="center">Customer Feedback Portal</h1>
+    <hr>
+
+    <p align="center">
+        Click the button below to provide feedback.
+    </p>
+
+    <p align="center">
+        <button onclick="collectFeedback()">Give Feedback</button>
+    </p>
+
+    <hr>
+
+    <div id="output"></div>
+
+</body>
+</html>

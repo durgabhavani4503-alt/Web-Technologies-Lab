@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!DOCTYPE university [
+    <!ELEMENT university (cs:course, ds:course)>
+    
+    <!ELEMENT cs:course (cs:code, cs:title, cs:credits)>
+    <!ELEMENT cs:code (#PCDATA)>
+    <!ELEMENT cs:title (#PCDATA)>
+    <!ELEMENT cs:credits (#PCDATA)>
+
+    <!ELEMENT ds:course (ds:code, ds:title, ds:credits)>
+    <!ELEMENT ds:code (#PCDATA)>
+    <!ELEMENT ds:title (#PCDATA)>
+    <!ELEMENT ds:credits (#PCDATA)>
+]>
+
+<university
+    xmlns:cs="http://www.university.edu/computerscience"
+    xmlns:ds="http://www.university.edu/datascience">
+
+    <cs:course>
+        <cs:code>CS310A</cs:code>
+        <cs:title>Foundations of Soft Computing</cs:title>
+        <cs:credits>3</cs:credits>
+    </cs:course>
+
+	<cs:course>
+        <cs:code>CS310B</cs:code>
+        <cs:title>Cyber Security, Ethical Hacking and Cyber Laws</cs:title>
+        <cs:credits>3</cs:credits>
+    </cs:course>
+
+	<cs:course>
+        <cs:code>CS310C</cs:code>
+        <cs:title>Introduction to Cloud and Virtualization</cs:title>
+        <cs:credits>3</cs:credits>
+    </cs:course>
+
+	<cs:course>
+        <cs:code>CS310D</cs:code>
+        <cs:title>JavaScript Full Stack Development</cs:title>
+        <cs:credits>3</cs:credits>
+    </cs:course>
+	
+    <ds:course>
+        <ds:code>CS310A</ds:code>
+        <ds:title> Big Data Analytics</ds:title>
+        <ds:credits>3</ds:credits>
+    </ds:course>
+
+	<ds:course>
+        <ds:code>CS310B</ds:code>
+        <ds:title> Information Retrieval</ds:title>
+        <ds:credits>3</ds:credits>
+    </ds:course>
+
+	<ds:course>
+        <ds:code>CS310C</ds:code>
+        <ds:title>R Programming</ds:title>
+        <ds:credits>3</ds:credits>
+    </ds:course>
+
+	<ds:course>
+        <ds:code>CS310D</ds:code>
+        <ds:title>Augmented and Virtual Reality</ds:title>
+        <ds:credits>3</ds:credits>
+    </ds:course>
+
+</university>

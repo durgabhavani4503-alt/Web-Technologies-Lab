@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Smart Online Food Ordering System</title>
+
+    <script type="text/javascript">
+        /* Function to calculate item cost */
+        function calculateItemCost(quantity, price) 
+		{
+            return quantity * price;
+        }
+
+        /* Function to calculate delivery charge */
+        function calculateDeliveryCharge(total) 
+		{
+            if (total >= 500) 
+			{
+                return 0;   // Free delivery
+            } 
+			else 
+			{
+                return 50;  // Fixed delivery charge
+            }
+        }
+
+        /* Function to calculate discount */
+        function calculateDiscount(total) 
+		{
+            if (total >= 1000) 
+			{
+                return total * 0.10; // 10% discount
+            } 
+			else 
+			{
+                return 0;
+            }
+        }
+
+        /* Function to place order */
+        function placeOrder() 
+		{
+
+            var food = prompt(
+                "Select Food Item:\n" +
+                "1. Pizza (Rs.250)\n" +
+                "2. Burger (Rs.120)\n" +
+                "3. Biryani (Rs.300)"
+            );
+
+            var foodName;
+            var price;
+
+            switch (food) 
+			{
+                case "1":
+                    foodName = "Pizza";
+                    price = 250;
+                    break;
+                case "2":
+                    foodName = "Burger";
+                    price = 120;
+                    break;
+                case "3":
+                    foodName = "Biryani";
+                    price = 300;
+                    break;
+                default:
+                    alert("Invalid food selection!");
+                    return;
+            }
+
+            var quantity = prompt("Enter quantity:");
+            quantity = parseInt(quantity);
+
+            if (quantity <= 0) 
+			{
+                alert("Invalid quantity!");
+                return;
+            }
+
+            /* Function calls */
+            var itemTotal = calculateItemCost(quantity, price);
+            var deliveryCharge = calculateDeliveryCharge(itemTotal);
+            var discount = calculateDiscount(itemTotal);
+            var finalAmount = itemTotal + deliveryCharge - discount;
+
+            /* Display order summary */
+            document.getElementById("output").innerHTML =
+                "<h3 align='center'>Order Summary</h3>" +
+                "<table border='1' cellpadding='8' cellspacing='0' align='center'>" +
+                "<tr><td>Food Item</td><td>" + foodName + "</td></tr>" +
+                "<tr><td>Price</td><td>Rs. " + price + "</td></tr>" +
+                "<tr><td>Quantity</td><td>" + quantity + "</td></tr>" +
+                "<tr><td>Item Total</td><td>Rs. " + itemTotal + "</td></tr>" +
+                "<tr><td>Delivery Charge</td><td>Rs. " + deliveryCharge + "</td></tr>" +
+                "<tr><td>Discount</td><td>Rs. " + discount + "</td></tr>" +
+                "<tr><td><b>Final Amount</b></td><td><b>Rs. " + finalAmount + "</b></td></tr>" +
+                "</table>";
+
+            alert("Order placed successfully!");
+        }
+    </script>
+</head>
+
+<body>
+
+    <h1 align="center">Smart Online Food Ordering System</h1>
+    <hr>
+
+    <p align="center">
+        Click the button below to place your food order.
+    </p>
+
+    <p align="center">
+        <button onclick="placeOrder()">Place Order</button>
+    </p>
+
+    <hr>
+
+    <div id="output"></div>
+
+</body>
+</html>
+

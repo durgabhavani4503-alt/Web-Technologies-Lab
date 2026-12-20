@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Smart Fitness Tracker Dashboard</title>
+
+    <script type = "text/javascript">
+        /* Function to calculate calories burned */
+        function calculateCalories(steps) 
+		{
+            // Approximate calories burned per step
+            return steps * 0.04;
+        }
+
+        /* Function to determine activity status */
+        function getActivityStatus(steps) 
+		{
+            if (steps >= 10000) 
+			{
+                return "Active";
+            } 
+			else if (steps >= 5000) 
+			{
+                return "Moderate";
+            } 
+			else 
+			{
+                return "Inactive";
+            }
+        }
+
+        /* Main function to process fitness data */
+        function trackFitness() 
+		{
+
+            var name = prompt("Enter your name:");
+            var steps = prompt("Enter number of steps walked today:");
+
+            /* JavaScript method to convert string to number */
+            steps = parseInt(steps);
+
+            if (isNaN(steps) || steps < 0) 
+			{
+                alert("Please enter a valid number of steps.");
+                return;
+            }
+
+            /* Function calls */
+            var calories = calculateCalories(steps);
+            var status = getActivityStatus(steps);
+
+            /* JavaScript method to format output */
+            calories = calories.toFixed(2);
+
+            document.getElementById("output").innerHTML =
+                "<h3 align='center'>Daily Fitness Summary</h3>" +
+                "<table border='1' cellpadding='8' cellspacing='0' align='center'>" +
+                "<tr><td>Name</td><td>" + name.toUpperCase() + "</td></tr>" +
+                "<tr><td>Steps Walked</td><td>" + steps + "</td></tr>" +
+                "<tr><td>Calories Burned</td><td>" + calories + " kcal</td></tr>" +
+                "<tr><td>Activity Status</td><td><b>" + status + "</b></td></tr>" +
+                "</table>";
+
+            alert("Fitness data processed successfully!");
+        }
+    </script>
+</head>
+
+<body>
+
+    <h1 align="center">Smart Fitness Tracker Dashboard</h1>
+    <hr>
+
+    <p align="center">
+        Click the button below to track your daily fitness activity.
+    </p>
+
+    <p align="center">
+        <button onclick="trackFitness()">Track Fitness</button>
+    </p>
+
+    <hr>
+
+    <div id="output"></div>
+
+</body>
+</html>

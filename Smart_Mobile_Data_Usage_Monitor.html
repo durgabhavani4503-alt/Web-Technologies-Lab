@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Mobile Data Usage Monitor</title>
+
+    <script type = "text/javascript">
+        function checkDataUsage() 
+		{
+
+            var planLimit = 2; // GB
+            var usedData = prompt("Enter data used today (in GB):");
+            usedData = parseFloat(usedData);
+
+            if (isNaN(usedData) || usedData < 0) 
+			{
+                alert("Invalid data usage entered!");
+                return;
+            }
+
+            var remainingData = planLimit - usedData;
+            var status = "";
+
+            /* Relational and logical operators */
+            if (usedData === 0) 
+			{
+                status = "No data used today.";
+            }
+            else if (usedData > 0 && usedData <= 1) 
+			{
+                status = "Low data usage.";
+            }
+            else if (usedData > 1 && usedData < planLimit) 
+			{
+                status = "Moderate data usage.";
+            }
+            else if (usedData >= planLimit) 
+			{
+                status = "Daily data limit exceeded!";
+                remainingData = 0;
+            }
+
+            document.getElementById("output").innerHTML =
+                "<h3 align='center'>Daily Data Usage Report</h3>" +
+                "<table border='1' cellpadding='8' cellspacing='0' align='center'>" +
+                "<tr><td>Daily Plan Limit</td><td>" + planLimit + " GB</td></tr>" +
+                "<tr><td>Data Used</td><td>" + usedData + " GB</td></tr>" +
+                "<tr><td>Remaining Data</td><td>" + remainingData.toFixed(2) + " GB</td></tr>" +
+                "<tr><td>Status</td><td><b>" + status + "</b></td></tr>" +
+                "</table>";
+
+            alert("Data usage evaluated successfully!");
+        }
+    </script>
+</head>
+
+<body>
+
+    <h1 align="center">Smart Mobile Data Usage Monitor</h1>
+    <hr>
+
+    <p align="center">
+        Click the button below to check your daily mobile data usage.
+    </p>
+
+    <p align="center">
+        <button onclick="checkDataUsage()">Check Data Usage</button>
+    </p>
+
+    <hr>
+
+    <div id="output"></div>
+
+</body>
+</html>
